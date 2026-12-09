@@ -1,0 +1,36 @@
+﻿id,categorie,produs,compozitie,gramaj_g,pret_restaurant_lei
+LP-001,Pizza,Lumpi’s,"Ulei de măsline, sos parmezan, pesto, mozzarella, parmezan, prosciutto cotto, burrata, muguri de pin, piper roșu, busuioc.",510,56
+LP-002,Pizza,Marinara,"Sos de roșii, usturoi.",420,33
+LP-003,Pizza,Margherita,"Sos de roșii, mozzarella, parmezan.",420,36
+LP-004,Pizza,Prosciutto,"Sos de roșii, mozzarella, prosciutto cotto, porumb.",480,39
+LP-005,Pizza,Capricciosa,"Sos de roșii, mozzarella, prosciutto cotto, ciuperci, măsline, anghinare, ulei de măsline.",550,43
+LP-006,Pizza,Quattro Formaggi,"Sos de roșii, mozzarella, cașcaval, gorgonzola, parmezan.",480,45
+LP-007,Pizza,Quattro Stagioni,"Sos de roșii, mozzarella, prosciutto cotto, bacon, ardei gras, ciuperci, dovlecel, măsline, ulei de măsline.",540,43
+LP-008,Pizza,Canibale,"Sos de roșii, mozzarella, salam, cârnăcior, prosciutto cotto, bacon, oregano.",550,43
+LP-009,Pizza,Rucolina,"Sos de roșii, mozzarella, rucola, prosciutto crudo, roșii cherry, parmezan, ulei de măsline.",460,47
+LP-010,Pizza,Formaggi Picante,"Sos de roșii, mozzarella, parmezan, cașcaval, gorgonzola, salam picant ventricina.",520,48
+LP-011,Pizza,Tonno e Cipolla,"Sos de roșii, mozzarella, ton, ceapă roșie, roșii cherry, porumb, lămâie.",480,42
+LP-012,Pizza,Prosciutto e Funghi,"Sos de roșii, mozzarella, prosciutto cotto, ciuperci.",500,41
+LP-013,Pizza,Diavola,"Sos de roșii, mozzarella, salam picant ventricina, fulgi peperoncino, busuioc.",500,43
+LP-014,Grill,Piept de pui cu cartofi,200 g piept de pui la grătar + 200 g cartofi prăjiți.,400,40
+LP-015,Grill,Crispy cu cartofi,200 g crispy de pui + 200 g cartofi prăjiți.,400,38
+LP-016,Grill,Ceafă cu cartofi,200 g ceafă la grătar + 200 g cartofi prăjiți.,400,41
+LP-017,Grill,Mici cu cartofi,225 g mici la grătar + 200 g cartofi prăjiți + 50 g muștar.,475,40
+LP-018,Burgeri,Lumpi’s Burger,70 g chiflă burger + 180 g carne vită + 20 g sos barbecue + 15 g salată verde + 10 g ceapă caramelizată + 30 g bacon + 50 g cheddar + 20 g castraveți murați + 50 g sos ceapă verde + 150 g cartofi prăjiți.,595,47
+LP-019,Burgeri,Burger Crispy,70 g chiflă burger + 100 g crispy pui + 50 g sos sweet chilli + 15 g salată verde + 30 g roșie + 20 g cheddar + 50 g sos usturoi + 150 g cartofi prăjiți.,485,42
+LP-020,Burgeri,Dublu Cheeseburger,70 g chiflă burger + 360 g carne burger vită + 50 g sos barbecue + 80 g cheddar + 30 g bacon + 50 g sos usturoi + 150 g cartofi prăjiți.,790,55
+LP-021,Focaccia,Focaccia simplă,"Blat, ulei de măsline, sare.",295,14
+LP-022,Focaccia,Focaccia cu parmezan și usturoi,"Blat, ulei de măsline, parmezan, usturoi, sare.",320,17
+LP-023,Salate,Varză,"Varză, ulei, cremă de oțet balsamic, sare.",150,12
+LP-024,Salate,Ardei copt,"Ardei kapia copt, ulei, cremă de oțet balsamic, sare.",150,15
+LP-025,Salate,Murături,"Castraveți, gogoșari, murături mixte.",150,13
+LP-026,Desert,Lava Cake,"Lava cake cu înghețată, fulgi de migdale, afine.",120,27
+LP-027,Desert,Tartă cu măr și caramel,"Tartă cu măr și caramel, fulgi de migdale, topping caramel.",120,27
+LP-028,De ronțăit,Cartofi Dippers,Cartofi prăjiți.,200,13
+LP-029,De ronțăit,Cartofi Dippers cu parmezan,200 g cartofi prăjiți + 15 g parmezan ras.,215,15
+LP-030,De ronțăit,Alune,Alune.,50,7
+LP-031,De ronțăit,Doritos,Chipsuri Doritos.,60,9
+LP-032,Sosuri,Sos de roșii dulce / picant,"Sos de roșii, variantă dulce sau picantă.",50,5
+LP-033,Sosuri,Sos de usturoi,Sos cu usturoi.,50,7
+LP-034,Sosuri,Sos de ceapă,Sos de ceapă.,50,7
+LP-035,Sosuri,Sos Jalapeno Cheese,Sos de brânză cu jalapeno.,50,8

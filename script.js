@@ -7,7 +7,12 @@ const navLinks = document.querySelectorAll('.nav a[href^="#"]');
 const samePageHashLinks = document.querySelectorAll('a[href^="#"]');
 const yearEl = document.getElementById('year');
 const filterButtons = document.querySelectorAll('.filter-btn');
-const menuCards = document.querySelectorAll('.menu-card');
+const menuCategories = document.querySelectorAll('.menu-category');
+const menuProducts = document.querySelectorAll('.menu-product');
+const menuSearch = document.getElementById('menuSearch');
+const menuResults = document.getElementById('menuResults');
+const menuEmpty = document.getElementById('menuEmpty');
+const menuDialog = document.getElementById('menuDialog');
 const revealTargets = document.querySelectorAll('.reveal');
 const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
 const lightbox = document.getElementById('imageLightbox');
@@ -27,10 +32,12 @@ const closeNav = () => {
 
   mainNav.classList.remove('open');
   navBackdrop.classList.remove('open');
-  mainNav.setAttribute('aria-hidden', 'true');
+  mainNav.setAttribute('aria-hidden', String(window.innerWidth < 980));
   navToggle.setAttribute('aria-expanded', 'false');
   body.classList.remove('nav-open');
 };
+
+closeNav();
 
 if (header) {
   const syncHeaderState = () => {
@@ -106,11 +113,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('resize', () => {
-  if (window.innerWidth >= 980) {
-    closeNav();
-  }
-});
+window.addEventListener('resize', closeNav);
 
 const openLightbox = (trigger) => {
   if (!lightbox || !lightboxImage || !trigger) {
@@ -163,24 +166,68 @@ lightboxCloseTargets?.forEach((closeTarget) => {
   closeTarget.addEventListener('click', closeLightbox);
 });
 
+const normalizeMenuText = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('ro');
+let activeMenuCategory = 'all';
+
+const updateMenu = () => {
+  const query = normalizeMenuText(menuSearch?.value.trim() || '');
+  let visibleCount = 0;
+
+  menuCategories.forEach((category) => {
+    const categoryMatches = activeMenuCategory === 'all' || category.dataset.category === activeMenuCategory;
+    let categoryCount = 0;
+
+    category.querySelectorAll('.menu-product').forEach((product) => {
+      const name = product.querySelector('.menu-product-name')?.textContent || '';
+      const matches = categoryMatches && normalizeMenuText(name).includes(query);
+      product.hidden = !matches;
+      if (matches) categoryCount += 1;
+    });
+
+    category.hidden = categoryCount === 0;
+    visibleCount += categoryCount;
+  });
+
+  if (menuResults) menuResults.textContent = `${visibleCount} ${visibleCount === 1 ? 'produs' : 'produse'}`;
+  if (menuEmpty) menuEmpty.hidden = visibleCount !== 0;
+};
+
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    filterButtons.forEach((btn) => {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-pressed', 'false');
+    activeMenuCategory = button.dataset.filter;
+    filterButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
     });
-
-    button.classList.add('active');
-    button.setAttribute('aria-pressed', 'true');
-
-    const activeFilter = button.dataset.filter;
-
-    menuCards.forEach((card) => {
-      const category = card.dataset.category;
-      const isVisible = activeFilter === 'all' || category === activeFilter;
-      card.classList.toggle('hidden', !isVisible);
-    });
+    updateMenu();
   });
+});
+
+menuSearch?.addEventListener('input', updateMenu);
+updateMenu();
+
+menuProducts.forEach((product) => {
+  product.querySelector('.menu-product-button')?.addEventListener('click', () => {
+    if (!menuDialog) return;
+    const sourceImage = product.querySelector('.menu-product-image');
+    const dialogImage = document.getElementById('menuDialogImage');
+    dialogImage.src = sourceImage.src;
+    dialogImage.alt = sourceImage.alt;
+    document.getElementById('menuDialogTitle').textContent = product.querySelector('.menu-product-name').textContent;
+    document.getElementById('menuDialogDescription').textContent = product.querySelector('.menu-product-description').textContent;
+    document.getElementById('menuDialogWeight').textContent = product.querySelector('.menu-product-meta span').textContent;
+    document.getElementById('menuDialogPrice').textContent = product.querySelector('.menu-product-meta strong').textContent;
+    document.getElementById('menuDialogOrder').replaceChildren(
+      ...Array.from(product.querySelectorAll('.menu-product-order a'), (link) => link.cloneNode(true))
+    );
+    menuDialog.showModal();
+  });
+});
+
+menuDialog?.querySelector('.menu-dialog-close')?.addEventListener('click', () => menuDialog.close());
+menuDialog?.addEventListener('click', (event) => {
+  if (event.target === menuDialog) menuDialog.close();
 });
 
 if ('IntersectionObserver' in window) {

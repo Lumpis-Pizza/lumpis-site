@@ -40,18 +40,14 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/C68B492C-61ED-475F-8B9D-AB40C2376964.png" />
     <link rel="apple-touch-icon" href="assets/images/C68B492C-61ED-475F-8B9D-AB40C2376964.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css?v=20260527" />
+    <link rel="stylesheet" href="style.css?v=20261209" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Restaurant",
         "name": "Lumpi's Pizza & Grill",
+        "legalName": "LJR SPARE PARTS S.R.L.",
+        "identifier": { "@type": "PropertyValue", "propertyID": "CUI", "value": "48834167" },
         "url": "https://lumpispizza.com/",
         "image": "https://lumpispizza.com/assets/images/79CFB928-9639-4E5F-816D-93464210B855.png",
         "telephone": "+40742376651",
@@ -121,7 +117,7 @@
           </a>
 
           <div class="header-actions">
-            <a class="header-phone" href="tel:+40742376651" aria-label="Sună la +40 742 376 651">
+            <a class="header-phone" href="tel:+40742376651">
               <span class="header-phone-label">Sună</span>
               <span class="header-phone-number">+40 742 376 651</span>
             </a>
@@ -338,221 +334,617 @@
           </div>
         </section>
 
-        <section class="menu section" id="meniu">
+        <section class="menu section" id="meniu" aria-labelledby="menu-title">
           <div class="container">
-            <div class="section-heading reveal">
-              <div>
-                <p class="section-kicker">Meniu</p>
-                <h2>Categorii clare, preparate pe gustul tău.</h2>
+            <div class="section-heading">
+              <div><p class="section-kicker">Meniul restaurantului</p><h2 id="menu-title">Alege ce ți-e poftă.</h2></div>
+              <p class="section-note">Prețurile afișate sunt cele din restaurant și pot diferi de cele de pe platformele de livrare.</p>
+            </div>
+            <div class="menu-toolbar">
+              <label class="menu-search-label" for="menuSearch">Caută în meniu</label>
+              <input id="menuSearch" class="menu-search" type="search" placeholder="Caută un produs..." autocomplete="off" />
+              <div class="menu-filters" aria-label="Filtre meniu">
+                <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Toate</button>
+                <button class="filter-btn" type="button" data-filter="category-0" aria-pressed="false">Pizza</button>
+                <button class="filter-btn" type="button" data-filter="category-1" aria-pressed="false">Grill</button>
+                <button class="filter-btn" type="button" data-filter="category-2" aria-pressed="false">Burgeri</button>
+                <button class="filter-btn" type="button" data-filter="category-3" aria-pressed="false">Focaccia</button>
+                <button class="filter-btn" type="button" data-filter="category-4" aria-pressed="false">Salate</button>
+                <button class="filter-btn" type="button" data-filter="category-5" aria-pressed="false">Desert</button>
+                <button class="filter-btn" type="button" data-filter="category-6" aria-pressed="false">De ronțăit</button>
+                <button class="filter-btn" type="button" data-filter="category-7" aria-pressed="false">Sosuri</button>
               </div>
-              <p class="section-note">Alege rapid categoria și vezi direct preparatele principale.</p>
+              <p id="menuResults" class="menu-results" role="status" aria-live="polite"></p>
             </div>
-
-            <div class="menu-filters" aria-label="Filtre meniu">
-              <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Toate</button>
-              <button class="filter-btn" type="button" data-filter="pizza" aria-pressed="false">Pizza</button>
-              <button class="filter-btn" type="button" data-filter="burgeri" aria-pressed="false">Burgeri</button>
-              <button class="filter-btn" type="button" data-filter="grill" aria-pressed="false">Grill</button>
-              <button class="filter-btn" type="button" data-filter="crispy" aria-pressed="false">Crispy</button>
-              <button class="filter-btn" type="button" data-filter="bauturi" aria-pressed="false">Băuturi</button>
-              <button class="filter-btn" type="button" data-filter="deserturi" aria-pressed="false">Deserturi</button>
+            <div class="menu-categories">
+              <section class="menu-category" data-category="category-0" aria-labelledby="menu-category-0">
+                <div class="menu-category-heading"><h3 id="menu-category-0">Pizza</h3><span>13 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-001">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-001.webp" alt="Fotografie: Lumpi’s" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Lumpi’s</strong>
+                        <span class="menu-product-description">Ulei de măsline, sos parmezan, pesto, mozzarella, parmezan, prosciutto cotto, burrata, muguri de pin, piper roșu, busuioc.</span>
+                        <span class="menu-product-meta"><span>510 g</span><strong>56 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-002">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Marinara</strong>
+                        <span class="menu-product-description">Sos de roșii, usturoi.</span>
+                        <span class="menu-product-meta"><span>420 g</span><strong>33 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-003">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-003.webp" alt="Fotografie: Margherita" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Margherita</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, parmezan.</span>
+                        <span class="menu-product-meta"><span>420 g</span><strong>36 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-004">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Prosciutto</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, prosciutto cotto, porumb.</span>
+                        <span class="menu-product-meta"><span>480 g</span><strong>39 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-005">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-005.webp" alt="Fotografie: Capricciosa" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Capricciosa</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, prosciutto cotto, ciuperci, măsline, anghinare, ulei de măsline.</span>
+                        <span class="menu-product-meta"><span>550 g</span><strong>43 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-006">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Quattro Formaggi</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, cașcaval, gorgonzola, parmezan.</span>
+                        <span class="menu-product-meta"><span>480 g</span><strong>45 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-007">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Quattro Stagioni</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, prosciutto cotto, bacon, ardei gras, ciuperci, dovlecel, măsline, ulei de măsline.</span>
+                        <span class="menu-product-meta"><span>540 g</span><strong>43 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-008">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-008.webp" alt="Fotografie: Canibale" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Canibale</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, salam, cârnăcior, prosciutto cotto, bacon, oregano.</span>
+                        <span class="menu-product-meta"><span>550 g</span><strong>43 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-009">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Rucolina</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, rucola, prosciutto crudo, roșii cherry, parmezan, ulei de măsline.</span>
+                        <span class="menu-product-meta"><span>460 g</span><strong>47 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-010">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-010.webp" alt="Fotografie: Formaggi Picante" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Formaggi Picante</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, parmezan, cașcaval, gorgonzola, salam picant ventricina.</span>
+                        <span class="menu-product-meta"><span>520 g</span><strong>48 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-011">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Tonno e Cipolla</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, ton, ceapă roșie, roșii cherry, porumb, lămâie.</span>
+                        <span class="menu-product-meta"><span>480 g</span><strong>42 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-012">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Prosciutto e Funghi</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, prosciutto cotto, ciuperci.</span>
+                        <span class="menu-product-meta"><span>500 g</span><strong>41 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-013">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/LP-013.webp" alt="Fotografie: Diavola" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Diavola</strong>
+                        <span class="menu-product-description">Sos de roșii, mozzarella, salam picant ventricina, fulgi peperoncino, busuioc.</span>
+                        <span class="menu-product-meta"><span>500 g</span><strong>43 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-1" aria-labelledby="menu-category-1">
+                <div class="menu-category-heading"><h3 id="menu-category-1">Grill</h3><span>4 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-014">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Piept de pui cu cartofi</strong>
+                        <span class="menu-product-description">200 g piept de pui la grătar + 200 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>400 g</span><strong>40 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-015">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Crispy cu cartofi</strong>
+                        <span class="menu-product-description">200 g crispy de pui + 200 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>400 g</span><strong>38 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-016">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Ceafă cu cartofi</strong>
+                        <span class="menu-product-description">200 g ceafă la grătar + 200 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>400 g</span><strong>41 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-017">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Mici cu cartofi</strong>
+                        <span class="menu-product-description">225 g mici la grătar + 200 g cartofi prăjiți + 50 g muștar.</span>
+                        <span class="menu-product-meta"><span>475 g</span><strong>40 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-2" aria-labelledby="menu-category-2">
+                <div class="menu-category-heading"><h3 id="menu-category-2">Burgeri</h3><span>3 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-018">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Lumpi’s Burger</strong>
+                        <span class="menu-product-description">70 g chiflă burger + 180 g carne vită + 20 g sos barbecue + 15 g salată verde + 10 g ceapă caramelizată + 30 g bacon + 50 g cheddar + 20 g castraveți murați + 50 g sos ceapă verde + 150 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>595 g</span><strong>47 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-019">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Burger Crispy</strong>
+                        <span class="menu-product-description">70 g chiflă burger + 100 g crispy pui + 50 g sos sweet chilli + 15 g salată verde + 30 g roșie + 20 g cheddar + 50 g sos usturoi + 150 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>485 g</span><strong>42 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-020">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Dublu Cheeseburger</strong>
+                        <span class="menu-product-description">70 g chiflă burger + 360 g carne burger vită + 50 g sos barbecue + 80 g cheddar + 30 g bacon + 50 g sos usturoi + 150 g cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>790 g</span><strong>55 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-3" aria-labelledby="menu-category-3">
+                <div class="menu-category-heading"><h3 id="menu-category-3">Focaccia</h3><span>2 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-021">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Focaccia simplă</strong>
+                        <span class="menu-product-description">Blat, ulei de măsline, sare.</span>
+                        <span class="menu-product-meta"><span>295 g</span><strong>14 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-022">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Focaccia cu parmezan și usturoi</strong>
+                        <span class="menu-product-description">Blat, ulei de măsline, parmezan, usturoi, sare.</span>
+                        <span class="menu-product-meta"><span>320 g</span><strong>17 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-4" aria-labelledby="menu-category-4">
+                <div class="menu-category-heading"><h3 id="menu-category-4">Salate</h3><span>3 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-023">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Varză</strong>
+                        <span class="menu-product-description">Varză, ulei, cremă de oțet balsamic, sare.</span>
+                        <span class="menu-product-meta"><span>150 g</span><strong>12 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-024">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Ardei copt</strong>
+                        <span class="menu-product-description">Ardei kapia copt, ulei, cremă de oțet balsamic, sare.</span>
+                        <span class="menu-product-meta"><span>150 g</span><strong>15 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-025">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Murături</strong>
+                        <span class="menu-product-description">Castraveți, gogoșari, murături mixte.</span>
+                        <span class="menu-product-meta"><span>150 g</span><strong>13 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-5" aria-labelledby="menu-category-5">
+                <div class="menu-category-heading"><h3 id="menu-category-5">Desert</h3><span>2 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-026">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Lava Cake</strong>
+                        <span class="menu-product-description">Lava cake cu înghețată, fulgi de migdale, afine.</span>
+                        <span class="menu-product-meta"><span>120 g</span><strong>27 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-027">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Tartă cu măr și caramel</strong>
+                        <span class="menu-product-description">Tartă cu măr și caramel, fulgi de migdale, topping caramel.</span>
+                        <span class="menu-product-meta"><span>120 g</span><strong>27 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-6" aria-labelledby="menu-category-6">
+                <div class="menu-category-heading"><h3 id="menu-category-6">De ronțăit</h3><span>4 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-028">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Cartofi Dippers</strong>
+                        <span class="menu-product-description">Cartofi prăjiți.</span>
+                        <span class="menu-product-meta"><span>200 g</span><strong>13 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-029">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Cartofi Dippers cu parmezan</strong>
+                        <span class="menu-product-description">200 g cartofi prăjiți + 15 g parmezan ras.</span>
+                        <span class="menu-product-meta"><span>215 g</span><strong>15 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-030">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Alune</strong>
+                        <span class="menu-product-description">Alune.</span>
+                        <span class="menu-product-meta"><span>50 g</span><strong>7 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-031">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Doritos</strong>
+                        <span class="menu-product-description">Chipsuri Doritos.</span>
+                        <span class="menu-product-meta"><span>60 g</span><strong>9 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="menu-category" data-category="category-7" aria-labelledby="menu-category-7">
+                <div class="menu-category-heading"><h3 id="menu-category-7">Sosuri</h3><span>4 produse</span></div>
+                <div class="menu-products">
+                  <article class="menu-product" data-product-id="LP-032">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Sos de roșii dulce / picant</strong>
+                        <span class="menu-product-description">Sos de roșii, variantă dulce sau picantă.</span>
+                        <span class="menu-product-meta"><span>50 g</span><strong>5 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-033">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Sos de usturoi</strong>
+                        <span class="menu-product-description">Sos cu usturoi.</span>
+                        <span class="menu-product-meta"><span>50 g</span><strong>7 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-034">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Sos de ceapă</strong>
+                        <span class="menu-product-description">Sos de ceapă.</span>
+                        <span class="menu-product-meta"><span>50 g</span><strong>7 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                  <article class="menu-product" data-product-id="LP-035">
+                    <button class="menu-product-button" type="button">
+                      <img class="menu-product-image" src="assets/menu/placeholder.svg" alt="" width="112" height="112" loading="lazy" decoding="async" />
+                      <span class="menu-product-info">
+                        <strong class="menu-product-name">Sos Jalapeno Cheese</strong>
+                        <span class="menu-product-description">Sos de brânză cu jalapeno.</span>
+                        <span class="menu-product-meta"><span>50 g</span><strong>8 lei</strong></span>
+                      </span>
+                    </button>
+                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">
+                      <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+                      <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+                      <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
+                    </div>
+                  </article>
+                </div>
+              </section>
             </div>
-
-            <div class="menu-grid">
-              <article class="menu-card reveal" data-category="pizza">
-                <picture>
-                  <source srcset="assets/images/pizza-foto2.webp" type="image/webp" />
-                  <img
-                    src="assets/images/pizza-foto2.JPG"
-                    alt="Pizza cu topping-uri bogate în meniul Lumpi's"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Pizza cu topping-uri bogate în meniul Lumpi's"
-                    loading="lazy"
-                    decoding="async"
-                    width="1724"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Pizza</h3>
-                    <span class="menu-chip">Popular</span>
-                  </div>
-                  <p>Pizza coaptă pe vatră, cu blat pufos și topping-uri echilibrate.</p>
-                  <ul class="menu-items">
-                    <li><span>Margherita</span><span>de la 29 lei</span></li>
-                    <li><span>Prosciutto Funghi</span><span>34 lei</span></li>
-                    <li><span>Quattro Formaggi</span><span>36 lei</span></li>
-                    <li><span>Diavola</span><span>35 lei</span></li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="menu-card reveal" data-category="grill">
-                <picture>
-                  <source srcset="assets/images/dish1.webp" type="image/webp" />
-                  <img
-                    src="assets/images/dish1.JPG"
-                    alt="Preparat cald din meniul Lumpi's Pizza & Grill"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Preparat cald din meniul Lumpi's Pizza & Grill"
-                    loading="lazy"
-                    decoding="async"
-                    width="1536"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Grill</h3>
-                    <span class="menu-chip">Hot</span>
-                  </div>
-                  <p>Preparate suculente la grill, servite fierbinți și consistente.</p>
-                  <ul class="menu-items">
-                    <li><span>Ceafă de porc la grill</span><span>de la 31 lei</span></li>
-                    <li><span>Piept de pui marinat</span><span>32 lei</span></li>
-                    <li><span>Cârnați picanți</span><span>30 lei</span></li>
-                    <li><span>Mix grill</span><span>42 lei</span></li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="menu-card reveal" data-category="burgeri">
-                <picture>
-                  <source srcset="assets/images/Pizza-prezentare1.webp" type="image/webp" />
-                  <img
-                    src="assets/images/Pizza-prezentare1.JPG"
-                    alt="Preparat consistent din categoria burgeri"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Preparat consistent din categoria burgeri"
-                    loading="lazy"
-                    decoding="async"
-                    width="1536"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Burgeri</h3>
-                    <span class="menu-chip">Chef's pick</span>
-                  </div>
-                  <p>Burgeri echilibrați, cu carne suculentă și topping-uri fresh.</p>
-                  <ul class="menu-items">
-                    <li><span>Classic Cheeseburger</span><span>de la 28 lei</span></li>
-                    <li><span>Double Beef Burger</span><span>38 lei</span></li>
-                    <li><span>Chicken Burger</span><span>30 lei</span></li>
-                    <li><span>Burger BBQ</span><span>35 lei</span></li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="menu-card reveal" data-category="crispy">
-                <picture>
-                  <source srcset="assets/images/dish1.webp" type="image/webp" />
-                  <img
-                    src="assets/images/dish1.JPG"
-                    alt="Preparat crocant din categoria crispy"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Preparat crocant din categoria crispy"
-                    loading="lazy"
-                    decoding="async"
-                    width="1536"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Crispy</h3>
-                    <span class="menu-chip">Crocant</span>
-                  </div>
-                  <p>Crocant la exterior, fraged la interior, ideal pentru poftă rapidă.</p>
-                  <ul class="menu-items">
-                    <li><span>Crispy Strips</span><span>de la 24 lei</span></li>
-                    <li><span>Crispy Bites</span><span>22 lei</span></li>
-                    <li><span>Aripioare crispy</span><span>27 lei</span></li>
-                    <li><span>Meniu crispy cu cartofi</span><span>33 lei</span></li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="menu-card reveal" data-category="bauturi">
-                <picture>
-                  <source srcset="assets/images/drink.webp" type="image/webp" />
-                  <img
-                    src="assets/images/drink.JPG"
-                    alt="Băuturi reci servite la Lumpi's Pizza & Grill"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Băuturi reci servite la Lumpi's Pizza & Grill"
-                    loading="lazy"
-                    decoding="async"
-                    width="1536"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Băuturi</h3>
-                    <span class="menu-chip">Fresh</span>
-                  </div>
-                  <p>Selecție de băuturi reci și calde pentru orice tip de meniu.</p>
-                  <ul class="menu-items">
-                    <li><span>Apă plată / minerală</span><span>10 lei</span></li>
-                    <li><span>Suc carbogazos</span><span>12 lei</span></li>
-                    <li><span>Limonadă clasică</span><span>14 lei</span></li>
-                    <li><span>Energizant</span><span>15 lei</span></li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="menu-card reveal" data-category="deserturi">
-                <picture>
-                  <source srcset="assets/images/drink3.webp" type="image/webp" />
-                  <img
-                    src="assets/images/drink3.JPG"
-                    alt="Desert și băuturi pentru finalul mesei"
-                    class="menu-card-image"
-                    data-lightbox
-                    tabindex="0"
-                    role="button"
-                    aria-label="Deschide imagine mărită: Desert și băuturi pentru finalul mesei"
-                    loading="lazy"
-                    decoding="async"
-                    width="1536"
-                    height="2048"
-                  />
-                </picture>
-                <div class="menu-card-body">
-                  <div class="menu-card-head">
-                    <h3>Deserturi</h3>
-                    <span class="menu-chip">Sweet</span>
-                  </div>
-                  <p>Deserturi simple și bune, pentru un final complet de masă.</p>
-                  <ul class="menu-items">
-                    <li><span>Papanași cu dulceață</span><span>24 lei</span></li>
-                    <li><span>Cheesecake</span><span>18 lei</span></li>
-                    <li><span>Tiramisu la pahar</span><span>19 lei</span></li>
-                    <li><span>Lava cake</span><span>22 lei</span></li>
-                  </ul>
-                </div>
-              </article>
+            <p class="menu-empty" id="menuEmpty" hidden>Nu am găsit produse pentru această căutare.</p>
+            <div class="menu-order-links" aria-label="Comandă prin platformele de livrare">
+              <span>Comandă prin:</span>
+              <a class="menu-platform menu-platform--wolt" href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt (se deschide într-o filă nouă)">Wolt</a>
+              <a class="menu-platform menu-platform--glovo" href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo (se deschide într-o filă nouă)">Glovo</a>
+              <a class="menu-platform menu-platform--bolt_food" href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt_food" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt Food (se deschide într-o filă nouă)">Bolt Food</a>
             </div>
           </div>
         </section>
+
+        <dialog class="menu-dialog" id="menuDialog" aria-labelledby="menuDialogTitle">
+          <button class="menu-dialog-close" type="button" aria-label="Închide detaliile produsului">×</button>
+          <img class="menu-dialog-image" id="menuDialogImage" alt="" width="640" height="640" />
+          <div class="menu-dialog-body">
+            <p class="section-kicker">Din meniul Lumpi’s</p>
+            <h2 id="menuDialogTitle"></h2>
+            <p id="menuDialogDescription"></p>
+            <div class="menu-dialog-meta"><span id="menuDialogWeight"></span><strong id="menuDialogPrice"></strong></div>
+            <p class="menu-dialog-note">Preț în restaurant. Prețurile de pe platformele de livrare pot fi diferite.</p>
+            <div class="menu-product-order menu-dialog-order" id="menuDialogOrder" role="group" aria-label="Comandă prin platformele de livrare"></div>
+          </div>
+        </dialog>
 
         <section class="gallery section" id="galerie">
           <div class="container">
@@ -736,6 +1128,7 @@
                 >
                 <a
                   href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9"
+                  data-order-platform="wolt"
                   class="btn btn-ghost"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -743,10 +1136,19 @@
                 >
                 <a
                   href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj"
+                  data-order-platform="glovo"
                   class="btn btn-ghost"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Comandă pe Glovo</a
+                >
+                <a
+                  href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis"
+                  data-order-platform="bolt_food"
+                  class="btn btn-ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Comandă pe Bolt Food</a
                 >
                 <a href="#social" class="btn btn-ghost">Social media</a>
                 <a
@@ -783,6 +1185,7 @@
             <div>
               <p>Lumpi's Pizza &amp; Grill</p>
               <small>&copy; <span id="year"></span> Lumpi's Pizza &amp; Grill</small>
+              <small>Operator: LJR SPARE PARTS S.R.L. · CUI 48834167</small>
             </div>
           </div>
           <div class="footer-links" aria-label="Linkuri legale și navigare rapidă">
@@ -816,6 +1219,7 @@
       </div>
     </div>
 
-    <script src="script.js?v=20260526"></script>
+    <script src="script.js?v=20261209"></script>
+    <script src="consent-analytics.js?v=20261205"></script>
   </body>
 </html>
