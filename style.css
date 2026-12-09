@@ -1841,6 +1841,7 @@ p {
 .menu-empty { padding: 2rem 1rem; border: 1px dashed var(--line-strong); border-radius: 18px; color: var(--muted); text-align: center; }
 .menu-order-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.6rem; color: var(--muted); font-size: 0.9rem; }
 .menu-order-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 0.55rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); font-weight: 800; text-decoration: none; }
+.menu-order-links a.menu-platform { color: #141414; }
 .menu-order-links a:hover { border-color: var(--accent-soft); background: rgba(255, 180, 76, 0.08); }
 
 .menu-dialog { width: min(460px, calc(100vw - 24px)); max-height: min(90dvh, 850px); padding: 0; border: 1px solid var(--line-strong); border-radius: 24px; background: #211711; color: var(--text); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6); overflow: auto; }

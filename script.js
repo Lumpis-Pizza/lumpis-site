@@ -32,10 +32,12 @@ const closeNav = () => {
 
   mainNav.classList.remove('open');
   navBackdrop.classList.remove('open');
-  mainNav.setAttribute('aria-hidden', 'true');
+  mainNav.setAttribute('aria-hidden', String(window.innerWidth < 980));
   navToggle.setAttribute('aria-expanded', 'false');
   body.classList.remove('nav-open');
 };
+
+closeNav();
 
 if (header) {
   const syncHeaderState = () => {
@@ -111,11 +113,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('resize', () => {
-  if (window.innerWidth >= 980) {
-    closeNav();
-  }
-});
+window.addEventListener('resize', closeNav);
 
 const openLightbox = (trigger) => {
   if (!lightbox || !lightboxImage || !trigger) {

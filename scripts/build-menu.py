@@ -102,7 +102,7 @@ for index, (category, items) in enumerate(categories.items()):
         links = order_links(product["id"])
         lines += [
             f'                  <article class="menu-product" data-product-id="{esc(product["id"])}">',
-            f'                    <button class="menu-product-button" type="button" aria-label="Vezi detalii: {name}">',
+            '                    <button class="menu-product-button" type="button">',
             f'                      <img class="menu-product-image" src="{esc(image)}" alt="{alt}" width="112" height="112" loading="lazy" decoding="async" />',
             '                      <span class="menu-product-info">',
             f'                        <strong class="menu-product-name">{name}</strong>',
