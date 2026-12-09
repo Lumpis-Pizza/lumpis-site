@@ -220,6 +220,9 @@ menuProducts.forEach((product) => {
     document.getElementById('menuDialogDescription').textContent = product.querySelector('.menu-product-description').textContent;
     document.getElementById('menuDialogWeight').textContent = product.querySelector('.menu-product-meta span').textContent;
     document.getElementById('menuDialogPrice').textContent = product.querySelector('.menu-product-meta strong').textContent;
+    document.getElementById('menuDialogOrder').replaceChildren(
+      ...Array.from(product.querySelectorAll('.menu-product-order a'), (link) => link.cloneNode(true))
+    );
     menuDialog.showModal();
   });
 });

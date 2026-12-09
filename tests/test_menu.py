@@ -85,6 +85,22 @@ class MenuTest(unittest.TestCase):
         self.assertIn("https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj", self.page)
         self.assertIn("https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis", self.page)
 
+    def test_photos_and_order_links_match_products(self):
+        blocks = dict(PRODUCT_RE.findall(self.page))
+        photo_ids = {"LP-001", "LP-003", "LP-005", "LP-008", "LP-010", "LP-013"}
+        for product in self.products:
+            product_id = product["id"]
+            block = blocks[product_id]
+            if product_id in photo_ids:
+                self.assertIn(f'src="assets/menu/{product_id}.webp"', block)
+                self.assertIn(f'alt="Fotografie: {html.escape(product["produs"], quote=True)}"', block)
+            else:
+                self.assertIn('src="assets/menu/placeholder.svg" alt=""', block)
+            self.assertEqual(block.count('class="menu-platform '), 3, product_id)
+            for platform in ("wolt", "glovo", "bolt_food"):
+                self.assertIn(f'data-order-platform="{platform}"', block)
+        self.assertIn('id="menuDialogOrder"', self.page)
+
 
 if __name__ == "__main__":
     unittest.main()

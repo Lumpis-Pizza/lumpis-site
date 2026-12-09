@@ -15,6 +15,14 @@ CSV = ROOT / "data/lumpis-meniu-site.csv"
 INDEX = ROOT / "index.html"
 IMAGE_DIR = ROOT / "assets/menu"
 PLACEHOLDER = "assets/menu/placeholder.svg"
+RESTAURANT_ORDER_URLS = {
+    "wolt": "https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9",
+    "glovo": "https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj",
+    "bolt_food": "https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis",
+}
+# Add optional per-product URLs here, keyed by CSV ID and platform. Only real URLs.
+PRODUCT_ORDER_URLS = {}
+PLATFORM_LABELS = {"wolt": "Wolt", "glovo": "Glovo", "bolt_food": "Bolt Food"}
 
 
 def esc(value):
@@ -27,6 +35,19 @@ def product_image(product_id):
         if candidate.is_file():
             return f"assets/menu/{candidate.name}", True
     return PLACEHOLDER, False
+
+
+def order_links(product_id):
+    links = []
+    for platform, label in PLATFORM_LABELS.items():
+        url = PRODUCT_ORDER_URLS.get(product_id, {}).get(platform) or RESTAURANT_ORDER_URLS.get(platform)
+        if url and url.startswith("https://"):
+            links.append(
+                f'<a class="menu-platform menu-platform--{platform}" href="{esc(url)}" '
+                f'data-order-platform="{platform}" target="_blank" rel="noopener noreferrer" '
+                f'aria-label="Comandă pe {label} (se deschide într-o filă nouă)">{label}</a>'
+            )
+    return links
 
 
 with CSV.open(encoding="utf-8-sig", newline="") as source:
@@ -78,6 +99,7 @@ for index, (category, items) in enumerate(categories.items()):
         grams = esc(product["gramaj_g"])
         price = esc(product["pret_restaurant_lei"])
         alt = f'Fotografie: {name}' if has_photo else ''
+        links = order_links(product["id"])
         lines += [
             f'                  <article class="menu-product" data-product-id="{esc(product["id"])}">',
             f'                    <button class="menu-product-button" type="button" aria-label="Vezi detalii: {name}">',
@@ -88,6 +110,9 @@ for index, (category, items) in enumerate(categories.items()):
             f'                        <span class="menu-product-meta"><span>{grams} g</span><strong>{price} lei</strong></span>',
             '                      </span>',
             '                    </button>',
+            *(['                    <div class="menu-product-order" role="group" aria-label="Comandă prin platformele de livrare">',
+               *[f'                      {link}' for link in links],
+               '                    </div>'] if links else []),
             '                  </article>',
         ]
     lines += ['                </div>', '              </section>']
@@ -96,9 +121,7 @@ lines += [
     '            <p class="menu-empty" id="menuEmpty" hidden>Nu am găsit produse pentru această căutare.</p>',
     '            <div class="menu-order-links" aria-label="Comandă prin platformele de livrare">',
     '              <span>Comandă prin:</span>',
-    '              <a href="https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9" data-order-platform="wolt" target="_blank" rel="noopener noreferrer">Wolt</a>',
-    '              <a href="https://glovoapp.com/ro/ro/cluj-napoca/stores/lumpis-pizza-grill-clj" data-order-platform="glovo" target="_blank" rel="noopener noreferrer">Glovo</a>',
-    '              <a href="https://new-food.bolt.eu/en/297-cluj-napoca/restaurant/5452980-lumpis" data-order-platform="bolt-food" target="_blank" rel="noopener noreferrer">Bolt Food</a>',
+    *[f'              {link}' for link in order_links('restaurant')],
     '            </div>',
     '          </div>',
     '        </section>',
@@ -112,6 +135,7 @@ lines += [
     '            <p id="menuDialogDescription"></p>',
     '            <div class="menu-dialog-meta"><span id="menuDialogWeight"></span><strong id="menuDialogPrice"></strong></div>',
     '            <p class="menu-dialog-note">Preț în restaurant. Prețurile de pe platformele de livrare pot fi diferite.</p>',
+    '            <div class="menu-product-order menu-dialog-order" id="menuDialogOrder" role="group" aria-label="Comandă prin platformele de livrare"></div>',
     '          </div>',
     '        </dialog>',
 ]
