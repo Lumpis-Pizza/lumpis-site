@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+CANONICAL_PAGES = {"/": "index.html", **{f"/{name}": f"{name}.html" for name in ("termeni", "confidentialitate", "cookies", "companie")}}
 PRODUCT_RE = re.compile(r'<article class="menu-product" data-product-id="([^"]+)">(.*?)</article>', re.S)
 
 
@@ -75,10 +76,16 @@ class MenuTest(unittest.TestCase):
                 if parts.scheme or parts.netloc:
                     continue
                 if parts.path:
-                    target = (page_path.parent / unquote(parts.path)).resolve()
+                    local_path = CANONICAL_PAGES.get(parts.path, unquote(parts.path).lstrip("/")) if parts.path.startswith("/") else unquote(parts.path)
+                    target = (page_path.parent / local_path).resolve()
                     self.assertTrue(target.is_file(), f"{page_path.name}: missing {link}")
-                elif parts.fragment:
-                    self.assertIn(parts.fragment, parser.ids, f"{page_path.name}: missing anchor {link}")
+                else:
+                    target = page_path
+                if parts.fragment:
+                    target_parser = parser if target == page_path else PageParser()
+                    if target != page_path:
+                        target_parser.feed(target.read_text(encoding="utf-8"))
+                    self.assertIn(parts.fragment, target_parser.ids, f"{page_path.name}: missing anchor {link}")
 
     def test_platform_links_are_restaurant_pages(self):
         self.assertIn("https://wolt.com/ro/rou/cluj-napoca/restaurant/lumpis-689088697d03fd9e204c20f9", self.page)

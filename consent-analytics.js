@@ -93,7 +93,7 @@
       <div class="consent-banner-inner">
         <div class="consent-copy">
           <h2>Cookies pentru statistici</h2>
-          <p>Cu acordul tău, folosim Google Analytics 4 pentru a înțelege vizitele și clicurile către comenzile externe sau telefon. Poți folosi site-ul și dacă refuzi; fără acord, Analytics rămâne oprit. <a href="cookies.html">Detalii despre cookies</a>.</p>
+          <p>Cu acordul tău, folosim Google Analytics 4 pentru a înțelege vizitele și clicurile către comenzile externe sau telefon. Poți folosi site-ul și dacă refuzi; fără acord, Analytics rămâne oprit. <a href="/cookies">Detalii despre cookies</a>.</p>
         </div>
         <div class="consent-actions">
           <button type="button" class="consent-action" id="consentAccept">Acceptă</button>
