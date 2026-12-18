@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'consent-analytics.js'), 'utf8');
 
-function createPage(storage = new Map(), pathname = '/index.html') {
+function createPage(storage = new Map(), pathname = '/') {
   const listeners = new Map();
   const cookies = new Map();
   const scripts = [];
@@ -121,7 +121,7 @@ test('fără acord și după refuz nu se încarcă eticheta sau evenimente', () 
   assert.equal(first.commands().length, 0);
   assert.equal(first.clickLink({ dataset: { orderPlatform: 'wolt' } }), false);
 
-  const second = createPage(storage, '/cookies.html');
+  const second = createPage(storage, '/cookies');
   assert.equal(second.elements.consentBanner.hidden, true);
   assert.equal(second.scripts.length, 0);
   assert.equal(second.networkRequests.length, 0);
@@ -138,7 +138,7 @@ test('acceptarea și reîncărcarea produc câte un singur page_view pe pagină 
   assert.equal(first.networkRequests.length, 1);
   assert.match(first.scripts[0].src, /gtag\/js\?id=G-S2GP8TM1HS$/);
   assert.equal(eventCommands(first, 'page_view').length, 1);
-  assert.equal(eventCommands(first, 'page_view')[0][2].page_location, 'https://lumpispizza.com/index.html');
+  assert.equal(eventCommands(first, 'page_view')[0][2].page_location, 'https://lumpispizza.com/');
   assert.equal(first.commands().find((command) => command[0] === 'config')[2].send_page_view, false);
 
   const defaultConsent = first.commands().find((command) => command[0] === 'consent' && command[1] === 'default')[2];
@@ -150,10 +150,10 @@ test('acceptarea și reîncărcarea produc câte un singur page_view pe pagină 
     assert.equal(updateConsent[key], 'denied');
   }
 
-  const next = createPage(storage, '/confidentialitate.html');
+  const next = createPage(storage, '/confidentialitate');
   assert.equal(next.scripts.length, 1);
   assert.equal(eventCommands(next, 'page_view').length, 1);
-  assert.equal(eventCommands(next, 'page_view')[0][2].page_location, 'https://lumpispizza.com/confidentialitate.html');
+  assert.equal(eventCommands(next, 'page_view')[0][2].page_location, 'https://lumpispizza.com/confidentialitate');
   assert.equal(eventCommands(next, 'page_view')[0][2].page_location.includes('#'), false);
 });
 
